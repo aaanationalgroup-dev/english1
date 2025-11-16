@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn English. Earn Points. Grow Your Pets! 学英语，赚积分，养宠物！</title>
+    <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Chewy&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================================== */
+        /* === 🎨 VIBRANT COLOR PALETTE (CANDY LAND) & IPHONE 16 STYLE === */
+        /* ================================== */
+        :root {
+            /* 糖果色主题 */
+            --color-primary: #FF69B4; /* Candy Pink (主要互动色/按钮) */
+            --color-secondary: #FFD700; /* Gold/Bright Yellow (强调色/边框) */
+            --color-success: #7CFC00; /* Lawn Green (成功/正确) */
+            --color-danger: #FF4500; /* Orange Red (危险/错误) */
+            --color-background: #E0FFFF; /* Light Cyan/Sky Blue (背景) */
+            --color-card: #FFFFFF; /* 白色卡片 */
+            --color-text: #333333; /* 深灰文字 (已替换为朗读颜色之一) */
+            --color-retired: #9e9e9e; 
+            --color-deceased: #424242;
+        }
+
+        /* ================================== */
+        /* === ✏️ BASE STYLES & TYPOGRAPHY === */
+        /* ================================== */
+        body {
+            font-family: 'Balsamiq Sans', cursive, sans-serif; /* 儿童友好的圆润字体 */
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            /* 模拟手机界面居中 */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            perspective: 1000px; /* 增加3D透视，有助于动画渲染 */
+        }
+        
+        /* 标题：使用更醒目的卡通字体和阴影，并支持波浪动画 */
+        h1 {
+            /* 调整为 column 以实现上下两行 */
+            display: flex; 
+            flex-direction: column;
+            gap: 5px; /* 两行间的间距 */
+            
+            font-family: 'Chewy', cursive; 
+            font-size: 2.5em;
+            text-align: center;
+            color: var(--color-primary);
+            text-shadow: 4px 4px 0 var(--color-secondary); /* 粗黄描边 */
+            border-bottom: 5px dashed var(--color-secondary); /* 虚线分隔线 */
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        
+        /* 波浪动画的 CSS */
+        .wavy-text {
+            display: block; /* 确保每一行占据空间 */
+            line-height: 1.2;
+            /* 应用波浪动画 */
+            animation: wave 2s infinite alternate ease-in-out;
+            transform-origin: 50% 100%; /* 确保在底部波动 */
+        }
+        .wavy-cn {
+            /* 错开中文动画，形成波浪涌动感 */
+            animation-delay: -1s; 
+        }
+        @keyframes wave {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-15px); } /* 上下涌动幅度增大到 15px */
+        }
+
+        /* 游戏容器：积木/卡片效果，为手机优化 */
+        .game-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px;
+            background-color: var(--color-card);
+            border: 5px solid var(--color-primary); /* 粗边框 */
+            box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.15); /* 夸张的 3D 阴影 */
+            border-radius: 30px; /* 大圆角 */
+            overflow: hidden;
+            padding: 25px;
+        }
+
+        /* 屏幕切换 */
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+        }
+        
+        /* ================================== */
+        /* === 🚀 3D BUTTONS & INTERACTION (Jelly Style) === */
+        /* ================================== */
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px; /* 超级圆角 */
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.2s;
+            margin: 8px;
+            font-weight: 700;
+            /* 移除 text-transform: uppercase; 以适应中文 */
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2); /* 更深的 3D 阴影 */
+            outline: none; 
+            line-height: 1.2;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0 rgba(0, 0, 0, 0.2);
+            opacity: 1; 
+        }
+        button:active {
+            transform: translateY(4px); /* 按压效果 */
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary {
+            background-image: linear-gradient(145deg, var(--color-primary), #FFC0CB); /* 粉色渐变 */
+            color: var(--color-text); /* 按钮文字颜色改为深灰色 */
+            box-shadow: 0 6px 0 #D81B60; /* 深粉色的 3D 底部 */
+        }
+        .btn-secondary { 
+            background-image: linear-gradient(145deg, var(--color-secondary), #FFEB3B);
+            color: var(--color-text); 
+            box-shadow: 0 6px 0 #ccaa00; 
+        }
+        .btn-danger { 
+            background-image: linear-gradient(145deg, var(--color-danger), #FF6347);
+            color: var(--color-text); /* 按钮文字颜色改为深灰色 */
+            box-shadow: 0 6px 0 #cc3700; 
+        }
+        .btn-success { 
+            background-image: linear-gradient(145deg, var(--color-success), #a2ff58);
+            color: var(--color-text); 
+            box-shadow: 0 6px 0 #64a600; 
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 0 0 rgba(0, 0, 0, 0.2);
+        }
+
+        /* 输入框和下拉菜单：更醒目的边框 */
+        #profile-setup-screen input, #profile-setup-screen select {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0 20px;
+            border: 4px solid var(--color-secondary); /* 粗黄边框 */
+            border-radius: 15px;
+            box-sizing: border-box;
+            font-size: 1.2em;
+            font-family: 'Balsamiq Sans', cursive, sans-serif;
+        }
+
+        /* 首页标签样式 (New) */
+        #profile-setup-screen label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 700; /* 加粗 */
+            font-size: 1.1em;
+            color: var(--color-primary); /* 使用主题色 */
+        }
+
+        /* ================================== */
+        /* === 🏠 CARD & DASHBOARD STYLES === */
+        /* ================================== */
+        .mode-card, #pet-status, .resource-exchange {
+            border-radius: 20px; /* 统一大圆角 */
+            box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.1); /* Lighter card shadow */
+            border: 2px dashed #999; /* 虚线边框增加趣味 */
+            padding: 20px;
+        }
+
+        #dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        #pet-status {
+            background-color: #e3f2fd;
+            border: 2px solid var(--color-primary);
+        }
+        
+        .pet-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .pet-avatar {
+            font-size: 60px; /* 更大的宠物表情符号 */
+            margin-right: 20px;
+            line-height: 1;
+        }
+
+        /* 学习模式：突出单词 */
+        .word-display h2 {
+            font-family: 'Chewy', cursive;
+            font-size: 4em;
+            /* Color is now managed dynamically by JS for 7 reads */
+            text-shadow: 5px 5px 0 var(--color-secondary); /* 粗黄边 */
+            margin: 10px 0;
+            transition: color 0.1s; /* Smooth color transition */
+        }
+        .word-display p {
+            font-size: 1.4em;
+            margin: 5px 0;
+        }
+        
+        /* Quiz 选项：像糖果一样的选项框 */
+        .quiz-option {
+            background-color: #f8bbd0; /* 浅粉色背景 */
+            background-image: linear-gradient(to right, #f8bbd0, #ffffff);
+            padding: 18px; 
+            margin: 10px 0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 4px solid var(--color-primary); /* 粗边框 */
+            box-shadow: 3px 3px 0 var(--color-primary); /* 3D 凸出感 */
+            font-size: 1.3em; /* 增大字体 */
+            width: 100%; /* 确保在手机上占满宽度 */
+            text-align: left;
+        }
+        .quiz-option:hover {
+            transform: scale(1.02);
+            box-shadow: 5px 5px 0 var(--color-primary);
+        }
+        .quiz-option.correct {
+            background-image: linear-gradient(to right, var(--color-success), #a2ff58);
+            color: var(--color-text); /* 保持深灰色文本 */
+            border-color: #2e7d32;
+            box-shadow: 3px 3px 0 #2e7d32;
+        }
+        .quiz-option.incorrect {
+            background-image: linear-gradient(to right, var(--color-danger), #ff8c6d);
+            color: var(--color-text); /* 保持深灰色文本 */
+            border-color: #d32f2f;
+            box-shadow: 3px 3px 0 #d32f2f;
+        }
+        .quiz-option:disabled:not(.correct):not(.incorrect) {
+            background-color: #f0f0f0;
+            cursor: default;
+        }
+
+        /* ================================== */
+        /* === 🔔 FLOATING STATUS (GAME UI) === */
+        /* ================================== */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 15px rgba(255, 69, 0, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3); }
+        }
+        .floating-status {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background-image: linear-gradient(to right, var(--color-danger), #FF69B4); /* 红粉渐变 */
+            color: white; /* 这里保持白色，因为这不是按钮 */
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 1000;
+            font-size: 1.2em;
+            border: 3px solid white;
+            animation: pulse 1.5s infinite; /* 增加脉冲动画 */
+        }
+        
+        /* Request 6: Glowing Deep Bright Purple 3D Text (Fixed) */
+        .bright-blue-3d-text {
+            font-family: 'Balsamiq Sans', cursive, sans-serif;
+            font-weight: 700;
+            color: #A020F0; /* Deep Bright Purple 深亮紫色 */
+            /* 模拟发光的深沉亮紫色：深沉亮紫底色, 3D, 发光效果 */
+            text-shadow: 
+                2px 2px 0 #6A0DAD, /* 3D effect base (Darker Purple) */
+                0 0 10px #DDA0DD, /* Light inner glow (Plum) */
+                0 0 20px #BA55D3; /* Deep bright outer glow (Medium Orchid) */
+            line-height: 1.5; 
+            display: block; 
+            font-size: 1.6em; /* 增大字体使其突出 */
+            margin: 10px 0;
+            border-radius: 5px; /* 圆润效果 */
+        }
+
+        /* ================================== */
+        /* === MOBILE OPTIMIZATION (iPhone 16) === */
+        /* ================================== */
+        @media (max-width: 600px) {
+            body {
+                align-items: stretch;
+            }
+            .game-container {
+                margin: 0;
+                padding: 15px;
+                border-radius: 0; 
+                box-shadow: none;
+                border: none;
+            }
+            h1 {
+                font-size: 1.8em;
+                text-shadow: 2px 2px 0 var(--color-secondary);
+            }
+            /* 手机波浪动画减小幅度 */
+             @keyframes wave {
+                0% { transform: translateY(0); }
+                100% { transform: translateY(-8px); } /* 手机上幅度小一些 */
+            }
+            #dashboard {
+                grid-template-columns: 1fr; 
+                gap: 15px;
+            }
+            button {
+                padding: 15px 15px;
+                font-size: 1em;
+                width: 100%;
+                box-sizing: border-box;
+                margin: 5px 0;
+                border-radius: 15px; /* 手机上稍微小一些 */
+                box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+            }
+            .floating-status {
+                top: 10px;
+                right: 10px;
+                font-size: 1em;
+                padding: 8px 12px;
+            }
+            .pet-avatar {
+                font-size: 48px;
+            }
+            .word-display h2 {
+                font-size: 3em;
+            }
+            .quiz-option {
+                font-size: 1.1em;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>
+            <span class="wavy-text wavy-en">Learn English. Earn Points. Grow Your Pets!</span>
+            <span class="wavy-text wavy-cn">学英语，赚积分，养宠物！</span>
+        </h1>
+        <div id="floating-status" class="floating-status" style="display: none;">Score: 0 | Active Pets: 0</div>
+
+        <div id="start-screen" class="screen active">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <span class="bright-blue-3d-text">Learn → Points → Pets</span>
+                <span class="bright-blue-3d-text">Pets → Brands / Coins / Leaders / Agents / Avatars</span>
+                <span class="bright-blue-3d-text">Grow your pets, they can do anything!</span>
+            </div>
+            <div style="margin-top: 50px; text-align: center;">
+                <button class="btn-primary" id="startGameButton">Full Play 完整游戏</button>
+                <button class="btn-success" id="quickStudyButton">🚀 Quick Study 快速学习</button>
+                <button class="btn-secondary" id="quickQuizButton">💡 Quick Quiz 快速测验</button>
+            </div>
+        </div>
+
+        <div id="profile-setup-screen" class="screen">
+            <h2>Full Play Setup 完整游戏设置</h2>
+            <p>
+                <strong><span style="color: var(--color-primary);">Full Mode: 完整模式：</span></strong> Enter your details (all optional) to save progress, earn points, and prepare to adopt pets! 输入您的信息（全部可选），以保存进度、赚取积分并准备领养宠物！
+            </p>
+            
+            <label for="playerNameInput">Pet Guardian Name: 宠物守护者姓名: (Optional 可选)</label>
+            <input type="text" id="playerNameInput" placeholder="Enter your name 输入您的姓名">
+
+            <label for="playerAgeInput">Age (Years): 年龄 (岁): (Optional 可选)</label>
+            <input type="number" id="playerAgeInput" placeholder="e.g., 10 or 30 例如：10或30" min="1" max="100">
+
+            <label for="playerGradeInput">Grade/Year: 年级/年份: (Optional 可选)</label>
+            <input type="text" id="playerGradeInput" placeholder="e.g., 1st Grade, High School, College 例如：一年级、高中、大学">
+
+            <label for="playerIndustrySelect">Current Industry/Occupation: 当前行业/职业: (Optional 可选)</label>
+            <select id="playerIndustrySelect">
+                <option value="" disabled selected>Select your industry 选择您的行业</option>
+                </select>
+
+            <label for="playerPreferenceSelect">Learning Preference/Subject: 学习偏好/科目: (Optional 可选)</label>
+            <select id="playerPreferenceSelect">
+                <option value="" disabled selected>Select your learning preference 选择您的学习偏好</option>
+                </select>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn-secondary" onclick="goHome()">🏠 Back to Home 返回首页</button>
+                <button class="btn-primary" id="finalizeSetupButton">🚀 Save Profile & Go to Adoption 开始领养</button>
+            </div>
+        </div>
+
+        <div id="pet-selection-screen" class="screen">
+            <h2>Adopt a Pet (Unlimited) 领养宠物（不限数量）</h2>
+            <p>Choose a pet to nurture through your vocabulary studies. You can adopt multiple copies of the same pet! 选择一只宠物，通过你的词汇学习来培养它。你可以领养同一只宠物的多个副本！</p>
+            <div id="pet-options-container" style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 15px;">
+                </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-secondary" id="backToStart1" onclick="goHome()">🏠 Back to Home 返回首页</button>
+                <button class="btn-primary" id="continueToDashboard">✅ Finish Adopting (Go to Dashboard) 完成领养（前往仪表板）</button>
+            </div>
+        </div>
+
+        <div id="dashboard-screen" class="screen">
+            <div style="display: flex; justify-content: space-around; margin-bottom: 20px; flex-wrap: wrap;">
+                <button class="btn-primary" id="studyModeButton">📚 Start Study (1 Hour) 开始学习（1小时）</button>
+                <button class="btn-primary" id="quizModeButton">🧠 Start Quiz 开始测验</button>
+                <button class="btn-secondary" id="restButton">⏸️ Take a Break (Get Score) 休息一下（获取积分）</button>
+                <button class="btn-danger" id="backToStart2" onclick="goHome()">🏠 Back to Home 返回首页</button>
+            </div>
+
+            <div id="dashboard">
+                <div id="main-activity">
+                    <div class="mode-card">
+                        <p>Your Pet Status and Inventory are on the right. 您的宠物状态和库存位于右侧。</p>
+                        <p>Click "Start Study" or "Start Quiz" to earn points and care for your pets. 点击“开始学习”或“开始测验”来赚取积分并照顾您的宠物。</p>
+                        <button class="btn-success" id="adoptNewPetButton" style="margin-top: 20px;">+ Adopt New Pet 领养新宠物</button>
+                    </div>
+                </div>
+
+                <div id="pet-management">
+                    <div id="pet-status">
+                        <h2>Pet Status 宠物状态</h2>
+                        <div id="activePetsDisplay"></div>
+                        <div id="retiredPetsDisplay" style="margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px;">
+                            <h3 style="margin-top: 0; color: var(--color-retired); font-size: 1.1em;">Retired Pets (Archived) 退休宠物（已归档）</h3>
+                            <p id="retiredPetsCount">0</p>
+                        </div>
+                        <div id="deceasedPetsDisplay" style="margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px;">
+                            <h3 style="margin-top: 0; color: var(--color-danger); font-size: 1.1em;">Deceased Pets (Record) 已故宠物（记录）</h3>
+                            <p id="deceasedPetsCount">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-exchange">
+                        <h3>Inventory & Exchange 库存与兑换</h3>
+                        <p id="currentPoints">Points: 0 积分：0</p>
+                        <div id="inventoryDisplay"></div>
+                        <p style="font-size: 0.9em; margin-top: 15px; color: #555;">Exchange 10 Points for 1 Unit of Resource. 10 积分兑换 1 单位资源。</p>
+                        <div id="exchangeControls">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="quick-stop-screen" class="screen">
+             <div class="mode-card" style="text-align: center;">
+                <h3 id="quickStopTitle">Session Ended 会话结束</h3>
+                <p id="quickStopMessage">Calculating your score... 正在计算您的分数...</p>
+                <div id="quickStopReport"></div>
+                <button class="btn-primary" onclick="goHome()">🏠 Back to Home 返回首页</button>
+            </div>
+        </div>
+        
+        <div id="study-screen" class="screen">
+            <h3 id="studyTitle">Study Mode: Read & Listen 学习模式：阅读与聆听</h3>
+            <div id="wordDisplay" class="word-display" style="text-align: center; margin: 30px 0;">
+                <h2 style="color: #6a1b9a;">[WORD]</h2>
+                <p style="color: #333;" id="studyMeaningEN">[Meaning/Definition]</p>
+                <p style="color: #666;" id="studyMeaningCN">[Meaning/Definition CN]</p>
+                <p style="color: #999;" id="studySentenceEN">[Sentence/Example]</p>
+                <p style="color: #bbb;" id="studySentenceCN">[Sentence/Example CN]</p>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn-danger" id="stopStudyButton">Stop Study 停止学习</button>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <h3 id="quizTitle">Quiz Mode: Define the Word 测验模式：定义单词</h3>
+            <p id="quizScore">Score: 0 / 1 分数：0 / 1</p>
+            <p id="quizSentenceDisplay" style="font-style: italic; margin-top: 10px; padding: 10px; border: 2px dashed var(--color-primary); border-radius: 10px; background-color: #ffe0e9; font-size: 1.1em; color: #333;">[Example Sentence / 例句]</p>
+            <div id="quizWordDisplay" style="text-align: center; margin: 30px 0;">
+                <span id="currentQuizWord" style="font-size: 2.5em; font-weight: bold; color: var(--color-primary);">[WORD]</span>
+            </div>
+            <div id="quizOptionsContainer">
+                </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn-secondary" id="nextQuizButton" disabled>Next Question 下一个问题</button>
+                <button class="btn-danger" id="stopQuizButton">Stop Quiz 停止测验</button>
+            </div>
+        </div>
+        </div>
+
+    <script>
+        // --- DATA SECTION ---
+        // Global for 7-reads, 7-colors
+        const READ_COLORS = ["#FF4500", "#FFD700", "#7CFC00", "#00BFFF", "#FF69B4", "#A020F0", "#333333"]; 
+        let isSpeaking = false; // Global flag to manage speech
+        let synth = window.speechSynthesis;
+        let voice = null; 
+
+        // Placeholder for game data
+        let gameData = { 
+            isFullMode: false, 
+            player: { name: 'Guest', age: 0, points: 0, activePets: [], retiredPets: [], deceasedPets: [] }, 
+            studySession: { currentWordIndex: 0 }, 
+            quizSession: { currentQuestionIndex: 0, totalQuestions: 0, correctAnswers: 0 },
+        };
+        
+        // =================================================================================================================
+        // === 🚨🚨🚨 START: PASTE YOUR FULL WORD_DATA HERE (包含数百个单词) 🚨🚨🚨 ===
+        // 🚨 IMPORTANT: Replace the entire placeholder array below with your original, complete WORD_DATA array! 
+        // 🚨 重要提示：请用您原始的、完整的 WORD_DATA 数组替换下面整个占位符数组！
+        // =================================================================================================================
+        const WORD_DATA = [
+            // ⚠️ WARNING: THIS IS A PLACEHOLDER. REPLACE THIS ENTIRE ARRAY WITH YOUR FULL WORD LIST!
+            { word: "Ephemeral", meaning: "Lasting for a very short time.", sentence: "The beauty of the sunset was ephemeral.", options: ["Permanent and lasting.", "Difficult to understand.", "Widely popular."], meaning_cn: "短暂的；转瞬即逝的。", sentence_cn: "日落的美丽是转瞬即逝的。" }, 
+            { word: "Conundrum", meaning: "A confusing and difficult problem or question.", sentence: "The physicist faced a difficult conundrum about the nature of dark matter.", options: ["A simple solution.", "A strong argument.", "A happy coincidence."], meaning_cn: "难题；复杂难解的问题。", sentence_cn: "这位物理学家面临着一个关于暗物质本质的难题。" },
+            { word: "Voracious", meaning: "Having a very eager approach to an activity.", sentence: "She is a voracious reader, consuming several books a week.", options: ["Slightly interested.", "Slow and careful.", "Feeling sleepy."], meaning_cn: "如饥似渴的；贪婪的。", sentence_cn: "她是一位如饥似渴的读者，每周要读好几本书。" },
+            { word: "Equanimity", meaning: "Mental calmness, composure, and evenness of temper, especially in a difficult situation.", sentence: "He faced the crisis with great equanimity.", options: ["Sudden outburst of anger.", "Lack of motivation.", "Excessive enthusiasm."], meaning_cn: "平静；镇定；泰然自若。", sentence_cn: "他以极大的镇定面对了这场危机。" },
+            { word: "Paradox", meaning: "A seemingly absurd or contradictory statement or proposition which when investigated may prove to be well founded or true.", sentence: "It's a paradox that sitting down can be more exhausting than walking.", options: ["A clear, logical statement.", "A universal truth.", "A simple instruction."], meaning_cn: "悖论；似非而是的言论。", sentence_cn: "坐着比走路更令人疲惫，这是一个悖论。" },
+            { word: "Ubiquitous", meaning: "Present, appearing, or found everywhere.", sentence: "In the modern era, smartphones have become ubiquitous.", options: ["Rarely seen.", "Expensive and exclusive.", "Hidden and secret."], meaning_cn: "无处不在的；普遍存在的。", sentence_cn: "在现代，智能手机变得无处不在。" },
+            { word: "Serendipity", meaning: "The occurrence and development of events by chance in a happy or beneficial way.", sentence: "It was pure serendipity that I found the old photograph.", options: ["A careful plan.", "A calculated risk.", "A disastrous event."], meaning_cn: "意外发现的幸运；机缘巧合。", sentence_cn: "我偶然发现那张旧照片纯属机缘巧合。" },
+            { word: "Mellifluous", meaning: "Sweet or musical; pleasant to hear.", sentence: "The speaker's mellifluous voice put the audience at ease.", options: ["Loud and harsh.", "Difficult to understand.", "Quiet and weak."], meaning_cn: "（声音）流畅的；悦耳的。", sentence_cn: "演讲者悦耳的声音让听众感到放松。" },
+            { word: "Petrichor", meaning: "A pleasant, earthy smell after rain.", sentence: "The scent of petrichor filled the air after the summer shower.", options: ["The smell of burnt wood.", "The scent of ocean water.", "The aroma of flowers."], meaning_cn: "雨后泥土的香味。", sentence_cn: "夏日阵雨后，空气中弥漫着雨后泥土的香味。" },
+            { word: "Lethargy", meaning: "A lack of energy and enthusiasm.", sentence: "The post-holiday lethargy made it hard to return to work.", options: ["Great excitement.", "High ambition.", "Physical pain."], meaning_cn: "无精打采；倦怠。", sentence_cn: "假期后的倦怠让人很难回到工作状态。" }
+        ];
+        // =================================================================================================================
+        // === 🚨🚨🚨 END: PASTE YOUR FULL WORD_DATA HERE 🚨🚨🚨 ===
+        // =================================================================================================================
+        
+        let wordHistory = shuffle([...WORD_DATA]);
+
+        // =================================================================================================================
+        // === 🚨🚨🚨 START: PASTE YOUR FULL PET_DATA HERE (包含 180 种宠物) 🚨🚨🚨 ===
+        // 🚨 IMPORTANT: Replace the entire placeholder array below with your original, complete PET_DATA array!
+        // 🚨 重要提示：请用您原始的、完整的 PET_DATA 数组替换下面整个占位符数组！
+        // =================================================================================================================
+        const PET_DATA = [
+            // ⚠️ WARNING: THIS IS A PLACEHOLDER. REPLACE THIS ENTIRE ARRAY WITH YOUR FULL PET LIST!
+            { id: 'dog', name: 'Buddy', emoji: '🐶', needs: { Water: 4, Food: 4, Sunlight: 4 } }, 
+            { id: 'cat', name: 'Fluffy', emoji: '🐱', needs: { Water: 3, Food: 3, Sunlight: 3 } },
+            { id: 'rabbit', name: 'Bunny', emoji: '🐰', needs: { Water: 2, Food: 3, Sunlight: 3 } }, 
+            { id: 'mouse', name: 'Jery', emoji: '🐭', needs: { Water: 1, Food: 1, Sunlight: 1 } }, 
+            { id: 'panda', name: 'Bamboo', emoji: '🐼', needs: { Water: 2, Food: 5, Sunlight: 1 } }, 
+            { id: 'koala', name: 'Gum', emoji: '🐨', needs: { Water: 1, Food: 3, Sunlight: 2 } }, 
+            { id: 'tiger_face', name: 'Stripe', emoji: '🐯', needs: { Water: 3, Food: 5, Sunlight: 2 } }, 
+            { id: 'lion_face', name: 'Mane', emoji: '🦁', needs: { Water: 3, Food: 5, Sunlight: 2 } }, 
+            { id: 'cow', name: 'Moo', emoji: '🐮', needs: { Water: 4, Food: 4, Sunlight: 4 } }, 
+            { id: 'pig', name: 'Oink', emoji: '🐷', needs: { Water: 3, Food: 4, Sunlight: 3 } }, 
+            { id: 'wave', name: 'Tide', emoji: '🌊', needs: { Water: 5, Food: 0, Sunlight: 0 } },
+            { id: 'bird', name: 'Tweet', emoji: '🐦', needs: { Water: 2, Food: 2, Sunlight: 5 } },
+            { id: 'fish', name: 'Bubble', emoji: '🐠', needs: { Water: 5, Food: 1, Sunlight: 2 } },
+            { id: 'monkey', name: 'Cheeky', emoji: '🐒', needs: { Water: 3, Food: 4, Sunlight: 4 } },
+            { id: 'penguin', name: 'Waddle', emoji: '🐧', needs: { Water: 4, Food: 5, Sunlight: 0 } },
+            { id: 'frog', name: 'Ribbit', emoji: '🐸', needs: { Water: 5, Food: 2, Sunlight: 3 } },
+            { id: 'fox', name: 'Sly', emoji: '🦊', needs: { Water: 2, Food: 3, Sunlight: 3 } },
+            { id: 'bear', name: 'Honey', emoji: '🐻', needs: { Water: 3, Food: 5, Sunlight: 2 } },
+            { id: 'shark', name: 'Jaws', emoji: '🦈', needs: { Water: 5, Food: 5, Sunlight: 0 } },
+            { id: 'whale', name: 'Splash', emoji: '🐳', needs: { Water: 5, Food: 4, Sunlight: 0 } }
+            // ... (Add your remaining 160+ pet objects here)
+        ];
+        // =================================================================================================================
+        // === 🚨🚨🚨 END: PASTE YOUR FULL PET_DATA HERE 🚨🚨🚨 ===
+        // =================================================================================================================
+
+
+        // --- JAVASCRIPT LOGIC SECTION --- 
+
+        // Helper for speech synthesis
+        // ** FINAL VOICE FIX: Aggressive Female Voice Search **
+        function setVoice() {
+            const voices = synth.getVoices();
+            // 1. Prioritize a female US English voice that sounds gentle/sweet/clear
+            let femaleVoice = voices.find(v => v.lang.startsWith('en-US') && (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('woman') || v.name.includes('Zoe') || v.name.includes('Google US'))) ||
+                              voices.find(v => v.lang.startsWith('en') && (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('woman'))) ||
+                              voices.find(v => v.lang.startsWith('en-US')) || // Fallback to any US English
+                              voices.find(v => v.name.toLowerCase().includes('female')) || // Fallback to any female voice
+                              voices[0]; // Absolute last resort
+
+            voice = femaleVoice;
+            
+            if (voice) {
+                console.log('Selected Voice (Priority Female):', voice.name);
+            } else {
+                console.warn('No voice found. Speech may not work.');
+            }
+        }
+
+        function stopSpeaking() {
+            if (synth.speaking) {
+                synth.cancel();
+                isSpeaking = false;
+            }
+        }
+
+        // Core speak function, ensures cancellation of previous speech
+        function speakWord(text, callback) {
+            stopSpeaking(); // Ensure no prior speech is running
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (voice) { utterance.voice = voice; }
+            utterance.rate = 0.85; // Rate set for "slow" reading
+            utterance.onstart = () => { isSpeaking = true; };
+            // Crucial: onend/onerror must run the callback to prevent soft locks
+            utterance.onend = () => { 
+                isSpeaking = false; 
+                if (callback) callback();
+            };
+            utterance.onerror = (e) => {
+                console.error('Speech error:', e);
+                isSpeaking = false;
+                if (callback) callback(); // CRITICAL: Run callback even on error
+            };
+            synth.speak(utterance);
+        }
+        
+        // --- Screen & State Management (Existing functions) ---
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(id).classList.add('active');
+            // Show floating status only on dashboard, study, and quiz screens
+            const floatingStatus = document.getElementById('floating-status');
+            if (['dashboard-screen', 'study-screen', 'quiz-screen'].includes(id)) {
+                floatingStatus.style.display = 'block';
+            } else {
+                floatingStatus.style.display = 'none';
+            }
+            // Update the display whenever a screen changes
+            updateGameData(); 
+            // Re-call populate pet selection if going to that screen
+            if (id === 'pet-selection-screen') {
+                populatePetSelection();
+            }
+        }
+
+        function goHome() {
+            stopSpeaking();
+            showScreen('start-screen');
+        }
+
+        function updateGameData() {
+            // Minimal function to save/update data display
+            localStorage.setItem('gameData', JSON.stringify(gameData));
+            document.getElementById('floating-status').textContent = `Score: ${gameData.player.points} | Active Pets: ${gameData.player.activePets.length}`;
+            updatePetStatusDisplay(); // Call update display to reflect changes
+        }
+
+        // ** STARTUP FIX: Force start-screen display first **
+        function loadGame() {
+            // 1. Load and apply saved data in the background.
+            const savedData = localStorage.getItem('gameData');
+            if (savedData) {
+                // Load data but do not change the screen yet.
+                gameData = JSON.parse(savedData); 
+                console.log('Game data loaded from previous session.');
+            } else {
+                console.log('No saved data found, starting new game state.');
+            }
+
+            // 2. Always show the start screen first.
+            showScreen('start-screen'); 
+            
+            // 3. Update the floating status with loaded/default data.
+            updateGameData();
+        }
+
+        // --- Core Game Mode Functions ---
+
+        // ** FINAL LOGIC FIX: 7 times word ONLY, 1 time meaning + sentence ONLY **
+        function readWordSevenTimes(wordData) {
+            let readCount = 0;
+            const h2 = document.getElementById('wordDisplay').querySelector('h2');
+            
+            // Safety check: ensure we are still on the study screen before starting
+            if (!h2 || !h2.closest('.screen.active')) {
+                return; 
+            }
+
+            const readLoop = () => {
+                if (!h2.closest('.screen.active')) {
+                    return;
+                }
+
+                if (readCount < 7) {
+                    // PHASE 1: Read the WORD 7 times (Word Only)
+                    h2.style.color = READ_COLORS[readCount % READ_COLORS.length]; 
+                    const textToSpeak = `${wordData.word}.`; // **CRITICAL FIX: ONLY THE WORD**
+                    
+                    speakWord(textToSpeak, () => {
+                        readCount++;
+                        setTimeout(readLoop, 500); // Short delay between word reads
+                    });
+
+                } else if (readCount === 7) {
+                    // PHASE 2: Read the English Meaning and Sentence ONCE
+                    h2.style.color = READ_COLORS[6]; // Keep the last color
+                    // USER REQUEST: 朗读英文意思和英文例句一次
+                    const finalTextToSpeak = `${wordData.meaning}. ${wordData.sentence}.`; 
+
+                    speakWord(finalTextToSpeak, () => {
+                        // After finishing the meaning/sentence, proceed to the next word
+                        readCount++; // Increment to signal completion
+                        setTimeout(startStudyMode, 1500); // Short pause before next word
+                    });
+                }
+                // If readCount > 7, the process stops as startStudyMode is called.
+            };
+            readLoop();
+        }
+
+        function startStudyMode() {
+            stopSpeaking();
+            
+            if (!wordHistory || gameData.studySession.currentWordIndex >= wordHistory.length) {
+                if (gameData.studySession.currentWordIndex >= wordHistory.length) {
+                    stopStudyMode(true); 
+                    return;
+                }
+                if (!wordHistory) {
+                    alert("Initialization error. Please insert your full word list into the code.");
+                    goHome();
+                    return;
+                }
+            }
+
+            const currentWord = wordHistory[gameData.studySession.currentWordIndex];
+            
+            // 1. Update Word Display
+            document.getElementById('studyTitle').textContent = `Study Mode: Read & Listen (Word ${gameData.studySession.currentWordIndex + 1} / ${wordHistory.length})`;
+            document.getElementById('wordDisplay').querySelector('h2').textContent = currentWord.word;
+            
+            // Display English and Chinese meaning/sentence
+            document.getElementById('studyMeaningEN').textContent = currentWord.meaning;
+            document.getElementById('studyMeaningCN').textContent = currentWord.meaning_cn;
+            document.getElementById('studySentenceEN').textContent = currentWord.sentence;
+            document.getElementById('studySentenceCN').textContent = currentWord.sentence_cn;
+
+            // 2. Start the 7-reads, 1-read process (Fixed Logic)
+            readWordSevenTimes(currentWord);
+
+            // 3. Advance to the next word index for the next call
+            gameData.studySession.currentWordIndex++;
+        }
+        
+        function stopStudyMode(finished) { 
+            stopSpeaking();
+            showScreen('quick-stop-screen');
+            document.getElementById('quickStopTitle').textContent = finished ? 'Study Session Finished 学习会话完成' : 'Study Session Stopped 停止学习会话';
+            // ... (score calculation logic is assumed to be here)
+            document.getElementById('quickStopMessage').textContent = `You studied ${gameData.studySession.currentWordIndex} words.`;
+        }
+
+        // Request 4 Part B: Read sentence twice logic (Fixed Logic)
+        function speakSentenceTwice(wordData, callback) {
+            // Text to read: English sentence and meaning only (no Chinese)
+            const textToReadTwice = `${wordData.sentence}. ${wordData.meaning}.`; 
+            let times = 2;
+            
+            const options = document.querySelectorAll('.quiz-option');
+
+            const readLoop = () => {
+                if (times <= 0) {
+                    // Re-enable options after reading twice
+                    options.forEach(btn => btn.disabled = false); 
+                    callback();
+                    return;
+                }
+                
+                // Safety check: ensure we are still on the quiz screen
+                if (!document.getElementById('quiz-screen').classList.contains('active')) {
+                    options.forEach(btn => btn.disabled = false); 
+                    return;
+                }
+
+                speakWord(textToReadTwice, () => {
+                    times--;
+                    // Short delay between reads
+                    setTimeout(readLoop, 500); 
+                });
+            };
+            
+            readLoop(); // Start the reading loop
+        }
+
+        function generateQuizQuestion() {
+            stopSpeaking(); 
+            if (gameData.quizSession.currentQuestionIndex >= wordHistory.length) {
+                stopQuizMode(true); 
+                return;
+            }
+
+            const currentWord = wordHistory[gameData.quizSession.currentQuestionIndex];
+            gameData.quizSession.currentWord = currentWord;
+            gameData.quizSession.totalQuestions++;
+
+            // 1. Update Word Display
+            document.getElementById('currentQuizWord').textContent = currentWord.word;
+
+            // Request 4 Part A: Display the example sentence
+            const sentenceText = `(Example) ${currentWord.sentence} (例句) ${currentWord.sentence_cn}`;
+            document.getElementById('quizSentenceDisplay').textContent = sentenceText;
+
+            // 2. Generate Options (Options are initially disabled until the sentence is read twice)
+            const optionsContainer = document.getElementById('quizOptionsContainer');
+            optionsContainer.innerHTML = '';
+            const meanings = shuffle([currentWord.meaning, ...currentWord.options]);
+            meanings.forEach(meaning => {
+                const optionButton = document.createElement('button');
+                optionButton.classList.add('quiz-option');
+                optionButton.textContent = meaning;
+                optionButton.onclick = () => checkAnswer(optionButton, meaning === currentWord.meaning);
+                optionButton.disabled = true; // Disabled until reading is done
+                optionsContainer.appendChild(optionButton);
+            });
+            
+            document.getElementById('nextQuizButton').disabled = true; // Ensure next button is disabled
+
+            // Request 4 Part B: Read the example sentence twice (and meaning), then re-enable options
+            speakSentenceTwice(currentWord, () => { 
+                // 3. Update Status
+                updateQuizStatus();
+            });
+
+            gameData.quizSession.currentQuestionIndex++;
+        }
+
+        function stopQuizMode(finished) {
+            stopSpeaking();
+            showScreen('quick-stop-screen');
+            document.getElementById('quickStopTitle').textContent = finished ? 'Quiz Finished 测验完成' : 'Quiz Stopped 停止测验';
+            // ... (score calculation logic is assumed to be here)
+            document.getElementById('quickStopMessage').textContent = `You answered ${gameData.quizSession.totalQuestions} questions with ${gameData.quizSession.correctAnswers} correct.`;
+        }
+
+        function updateQuizStatus() {
+            document.getElementById('quizScore').textContent = `Score: ${gameData.quizSession.correctAnswers} / ${gameData.quizSession.totalQuestions}`;
+        }
+
+        function checkAnswer(selectedButton, isCorrect) {
+            // FIX: Stop speaking immediately upon answering 
+            stopSpeaking(); 
+            
+            // Prevent double-answering
+            if (selectedButton.disabled && !selectedButton.classList.contains('correct') && !selectedButton.classList.contains('incorrect')) return; 
+
+            // Disable all options
+            document.querySelectorAll('.quiz-option').forEach(btn => btn.disabled = true);
+            document.getElementById('nextQuizButton').disabled = false;
+
+            // Highlight result
+            if (isCorrect) {
+                selectedButton.classList.add('correct');
+                gameData.quizSession.correctAnswers++;
+                if (gameData.isFullMode) {
+                    gameData.player.points += 1;
+                    updateGameData();
+                }
+            } else {
+                selectedButton.classList.add('incorrect');
+                // Highlight correct answer
+                document.querySelectorAll('.quiz-option').forEach(btn => {
+                    if (btn.textContent === gameData.quizSession.currentWord.meaning) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+            updateQuizStatus();
+        }
+
+        // --- Pet Adoption Fix (Restored logic for 180+ pets) ---
+        
+        // Function to populate the 180+ pets
+        function populatePetSelection() {
+            const container = document.getElementById('pet-options-container');
+            if (!container) return; 
+
+            container.innerHTML = '';
+            
+            // This loop generates the pet selection buttons based on PET_DATA (180+ pets)
+            PET_DATA.forEach(pet => {
+                const petCard = document.createElement('div');
+                petCard.classList.add('pet-card');
+                petCard.style.display = 'flex';
+                petCard.style.flexDirection = 'column';
+                petCard.style.alignItems = 'center';
+                petCard.style.margin = '10px';
+                petCard.style.padding = '15px';
+                petCard.style.borderRadius = '15px';
+                petCard.style.border = '3px solid var(--color-secondary)';
+                petCard.style.backgroundColor = '#fff0f5'; 
+                petCard.style.cursor = 'pointer';
+                petCard.style.transition = 'transform 0.1s';
+                
+                petCard.innerHTML = `
+                    <div class="pet-avatar" style="font-size: 40px; margin-bottom: 5px;">${pet.emoji}</div>
+                    <div style="font-weight: bold;">${pet.name}</div>
+                    <div style="font-size: 0.8em; color: #666;">Needs: ${Object.keys(pet.needs).length}</div>
+                `;
+
+                petCard.onclick = () => {
+                    adoptPet(pet);
+                };
+                
+                petCard.onmouseover = () => { petCard.style.transform = 'scale(1.05)'; };
+                petCard.onmouseout = () => { petCard.style.transform = 'scale(1)'; };
+
+                container.appendChild(petCard);
+            });
+        }
+
+        // Minimal pet adoption logic
+        function adoptPet(petData) {
+            // Clone pet data and add status
+            gameData.player.activePets.push({
+                ...petData, 
+                health: 100, 
+                exp: 0, 
+                adoptedTime: Date.now(),
+                // Add default resources or inventory specific to this pet if needed
+                inventory: { Water: 0, Food: 0, Sunlight: 0 } 
+            });
+            updateGameData();
+            // Simple visual confirmation
+            alert(`Successfully adopted ${petData.name} ${petData.emoji}! You now have ${gameData.player.activePets.length} active pets.`);
+            // No need to change screen, user can adopt more.
+        }
+
+        function updatePetStatusDisplay() {
+            const display = document.getElementById('activePetsDisplay');
+            if (!display) return; 
+            display.innerHTML = '';
+            
+            if (gameData.player.activePets.length === 0) {
+                display.innerHTML = '<p>No active pets yet. Adopt one to start growing!</p>';
+                return;
+            }
+
+            gameData.player.activePets.forEach(pet => {
+                 display.innerHTML += `
+                    <div class="pet-card">
+                        <span class="pet-avatar">${pet.emoji}</span>
+                        <div>
+                            <strong>${pet.name} (${pet.id})</strong><br>
+                            <span style="font-size: 0.9em; color: green;">Health: ${pet.health}% | EXP: ${pet.exp}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('retiredPetsCount').textContent = gameData.player.retiredPets.length;
+            document.getElementById('deceasedPetsCount').textContent = gameData.player.deceasedPets.length;
+        }
+
+        // --- Utility ---
+        function shuffle(array) { 
+            let currentIndex = array.length, randomIndex; 
+            while (currentIndex != 0) { 
+                randomIndex = Math.floor(Math.random() * currentIndex); 
+                currentIndex--; 
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]]; 
+            } 
+            return array; 
+        } 
+
+        // --- Event Listeners and Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Home Screen Buttons ---
+            document.getElementById('startGameButton').addEventListener('click', () => {
+                showScreen('profile-setup-screen');
+            });
+            document.getElementById('quickStudyButton').addEventListener('click', () => {
+                gameData.isFullMode = false;
+                gameData.studySession.currentWordIndex = 0;
+                wordHistory = shuffle([...WORD_DATA]);
+                showScreen('study-screen');
+                startStudyMode();
+            });
+            document.getElementById('quickQuizButton').addEventListener('click', () => {
+                gameData.isFullMode = false;
+                gameData.quizSession.currentQuestionIndex = 0;
+                gameData.quizSession.totalQuestions = 0;
+                gameData.quizSession.correctAnswers = 0;
+                wordHistory = shuffle([...WORD_DATA]);
+                showScreen('quiz-screen');
+                generateQuizQuestion();
+            });
+
+            // --- Profile Setup Screen Button ---
+            const finalizeSetupButton = document.getElementById('finalizeSetupButton');
+            if (finalizeSetupButton) {
+                finalizeSetupButton.addEventListener('click', () => {
+                    // Simple profile save logic placeholder
+                    gameData.isFullMode = true;
+                    gameData.player.name = document.getElementById('playerNameInput').value || 'New Guardian';
+                    // ... other save logic
+                    updateGameData();
+                    
+                    // Fix: Save Profile & Go to Adoption button now leads to pet selection screen with 180+ pet display logic
+                    showScreen('pet-selection-screen');
+                    populatePetSelection(); // Explicitly call to ensure 180 pets are loaded
+                });
+            }
+
+            // --- Pet Selection Button ---
+            const continueToDashboard = document.getElementById('continueToDashboard');
+            if (continueToDashboard) {
+                continueToDashboard.addEventListener('click', () => {
+                    showScreen('dashboard-screen');
+                    updateGameData(); // Update status display
+                });
+            }
+
+            // --- Dashboard Buttons ---
+            document.getElementById('studyModeButton').addEventListener('click', () => {
+                gameData.studySession.currentWordIndex = 0;
+                wordHistory = shuffle([...WORD_DATA]);
+                showScreen('study-screen');
+                startStudyMode();
+            });
+            document.getElementById('quizModeButton').addEventListener('click', () => {
+                gameData.quizSession.currentQuestionIndex = 0;
+                gameData.quizSession.totalQuestions = 0;
+                gameData.quizSession.correctAnswers = 0;
+                wordHistory = shuffle([...WORD_DATA]);
+                showScreen('quiz-screen');
+                generateQuizQuestion();
+            });
+            document.getElementById('adoptNewPetButton').addEventListener('click', () => {
+                showScreen('pet-selection-screen');
+                populatePetSelection();
+            });
+            document.getElementById('restButton').addEventListener('click', () => {
+                stopSpeaking(); // Ensure speech stops on break
+                showScreen('quick-stop-screen');
+                document.getElementById('quickStopTitle').textContent = 'Session Interrupted 会话中断';
+                document.getElementById('quickStopMessage').textContent = 'Your score is being calculated during this break...';
+            });
+            
+            // --- Stop/Next Buttons ---
+            document.getElementById('stopStudyButton').addEventListener('click', () => stopStudyMode(false));
+            document.getElementById('stopQuizButton').addEventListener('click', () => stopQuizMode(false));
+            
+            const nextQuizButton = document.getElementById('nextQuizButton');
+            if (nextQuizButton) {
+                nextQuizButton.addEventListener('click', () => {
+                    document.getElementById('nextQuizButton').disabled = true;
+                    generateQuizQuestion();
+                });
+            } 
+            
+            // Initial setup calls
+            loadGame(); 
+            setVoice(); // **FIXED**: Robustly set up female voice
+            window.speechSynthesis.onvoiceschanged = setVoice; // Recapture voices if they load late
+        });
+
+    </script>
+
+</body>
+</html>
